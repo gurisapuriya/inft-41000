@@ -1,14 +1,21 @@
 {
-  "test_environment": "local Docker",
+  "test_environment": "Amazon ECS Express Mode",
   "auto_scaling_min_size": 1,
   "auto_scaling_max_size": 3,
   "auto_scaling_max_concurrency": 10,
+  "concurrency_basis": "Illustrative App Runner exercise value",
+  "live_scaling_policy": {
+    "minTaskCount": 1,
+    "maxTaskCount": 3,
+    "autoScalingMetric": "AVERAGE_CPU",
+    "autoScalingTargetValue": 50
+  },
   "spike_test_summary": {
     "n_total": 25,
     "n_success": 25,
     "success_rate": 1.0,
-    "avg_latency_s": 0.059437085122335705,
-    "p95_latency_s": 0.09692382540088147
+    "avg_latency_s": 0.9011366332299076,
+    "p95_latency_s": 1.2298524255747907
   },
-  "teardown_confirmed": false
+  "teardown_confirmed": true
 }
