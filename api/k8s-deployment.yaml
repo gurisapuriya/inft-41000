@@ -1,0 +1,37 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: fraudguard-api
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: fraudguard-api
+  template:
+    metadata:
+      labels:
+        app: fraudguard-api
+    spec:
+      containers:
+        - name: fraudguard-api
+          image: fraudguard-api:latest
+          env:
+            - name: API_KEY_HASH
+              valueFrom:
+                secretKeyRef:
+                  name: fraudguard
+                  key: api-key-hash
+          ports:
+            - containerPort: 8000
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: fraudguard-api-service
+spec:
+  selector:
+    app: fraudguard-api
+  ports:
+    - port: 80
+      targetPort: 8000
+  type: LoadBalancer

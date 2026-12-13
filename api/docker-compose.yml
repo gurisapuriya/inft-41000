@@ -1,0 +1,10 @@
+services:
+  api:
+    build: .
+    environment:
+      - API_KEY_HASH
+    ports:
+      - "127.0.0.1:8000:8000"
+  cache:
+    image: redis:7-alpine
+    restart: unless-stopped

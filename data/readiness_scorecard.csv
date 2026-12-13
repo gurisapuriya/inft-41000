@@ -1,0 +1,8 @@
+dimension,score,weight,weighted
+Data Readiness,3,0.2,0.6000000000000001
+Model Readiness,3,0.2,0.6000000000000001
+Infrastructure Readiness,1,0.15,0.15
+Organizational Readiness,2,0.1,0.2
+Risk,1,0.15,0.15
+Cost,2,0.1,0.2
+Operational Readiness,1,0.1,0.1

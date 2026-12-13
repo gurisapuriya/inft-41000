@@ -1,0 +1,20 @@
+{
+  "by_group": {
+    "high_value": {
+      "selection_rate": 0.013898429271420067,
+      "true_positive_rate": 0.9630818619582665,
+      "false_positive_rate": 0.00016259784906273955
+    },
+    "standard": {
+      "selection_rate": 0.0037198324792683474,
+      "true_positive_rate": 0.976068376068376,
+      "false_positive_rate": 5.7938919503527837e-05
+    }
+  },
+  "sensitive_feature": "customer_value_tier",
+  "value_tier_threshold": 1336.56,
+  "demographic_parity_difference": 0.01017859679215172,
+  "equalized_odds_difference": 0.012986514110109537,
+  "top_shap_feature": "newbalanceOrig",
+  "top_permutation_feature": "oldbalanceOrg"
+}

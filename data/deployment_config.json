@@ -1,0 +1,16 @@
+{
+  "app_path": "api/app.py",
+  "dockerfile_path": "api/Dockerfile",
+  "model_features": [
+    "amount",
+    "oldbalanceOrg",
+    "newbalanceOrig",
+    "oldbalanceDest",
+    "newbalanceDest"
+  ],
+  "cloud_tested": false,
+  "deployment_target": "AWS App Runner",
+  "compose_file": "api/docker-compose.yml",
+  "k8s_manifest_file": "api/k8s-deployment.yaml",
+  "teardown_confirmed": false
+}

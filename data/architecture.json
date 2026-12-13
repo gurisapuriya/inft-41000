@@ -1,0 +1,121 @@
+{
+  "layer_order": [
+    "External",
+    "Application/API",
+    "Model",
+    "Data",
+    "Infrastructure",
+    "Monitoring"
+  ],
+  "components": [
+    {
+      "name": "Core Payments System",
+      "layer": "External",
+      "technology": "Existing bank/merchant systems",
+      "responsibility": "Sends live transactions to be scored",
+      "connects_to": [
+        "Auth Gateway"
+      ],
+      "built_in_week": "N/A (external)"
+    },
+    {
+      "name": "Auth Gateway",
+      "layer": "Application/API",
+      "technology": "API Gateway + IAM (AWS)",
+      "responsibility": "Authenticates callers, routes requests",
+      "connects_to": [
+        "Scoring API"
+      ],
+      "built_in_week": 6
+    },
+    {
+      "name": "Scoring API",
+      "layer": "Application/API",
+      "technology": "FastAPI",
+      "responsibility": "Validates requests and returns fraud probabilities",
+      "connects_to": [
+        "Fraud Model",
+        "Metrics & Logs"
+      ],
+      "built_in_week": 5
+    },
+    {
+      "name": "Fraud Model",
+      "layer": "Model",
+      "technology": "scikit-learn RandomForest",
+      "responsibility": "Scores individual payments",
+      "connects_to": [
+        "Model Registry"
+      ],
+      "built_in_week": 1
+    },
+    {
+      "name": "Model Registry",
+      "layer": "Model",
+      "technology": "MLflow Model Registry",
+      "responsibility": "Tracks approved versions and evaluation results",
+      "connects_to": [],
+      "built_in_week": 9
+    },
+    {
+      "name": "S3 Raw Bucket",
+      "layer": "Data",
+      "technology": "AWS S3",
+      "responsibility": "Retains original transactions for replay",
+      "connects_to": [
+        "Feature Pipeline"
+      ],
+      "built_in_week": 3
+    },
+    {
+      "name": "Feature Pipeline",
+      "layer": "Data",
+      "technology": "pandas batch job",
+      "responsibility": "Computes consistent features and feeds monitoring",
+      "connects_to": [
+        "Model Registry",
+        "Drift Monitor"
+      ],
+      "built_in_week": 4
+    },
+    {
+      "name": "Compute Cluster",
+      "layer": "Infrastructure",
+      "technology": "AWS ECS/EKS",
+      "responsibility": "Runs replicated scoring containers",
+      "connects_to": [
+        "Scoring API",
+        "Metrics & Logs"
+      ],
+      "built_in_week": 5
+    },
+    {
+      "name": "Load Balancer",
+      "layer": "Infrastructure",
+      "technology": "AWS ELB + Auto Scaling",
+      "responsibility": "Routes requests to healthy replicas",
+      "connects_to": [
+        "Compute Cluster"
+      ],
+      "built_in_week": 8
+    },
+    {
+      "name": "Metrics & Logs",
+      "layer": "Monitoring",
+      "technology": "AWS CloudWatch",
+      "responsibility": "Collects operational metrics and logs",
+      "connects_to": [
+        "Drift Monitor"
+      ],
+      "built_in_week": 9
+    },
+    {
+      "name": "Drift Monitor",
+      "layer": "Monitoring",
+      "technology": "Evidently AI",
+      "responsibility": "Detects changes in features and outcomes",
+      "connects_to": [],
+      "built_in_week": 9
+    }
+  ]
+}

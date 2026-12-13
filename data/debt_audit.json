@@ -1,0 +1,99 @@
+{
+  "signals": [
+    {
+      "id": "no_tests_directory",
+      "category": "Testing",
+      "found": false,
+      "evidence": "tests/"
+    },
+    {
+      "id": "no_ci_pipeline",
+      "category": "Automation",
+      "found": false,
+      "evidence": ".github/workflows/"
+    },
+    {
+      "id": "no_dockerignore",
+      "category": "Packaging",
+      "found": false,
+      "evidence": "api/.dockerignore"
+    },
+    {
+      "id": "model_not_versioned",
+      "category": "Reproducibility",
+      "found": true,
+      "evidence": "week1_baseline_model.joblib"
+    },
+    {
+      "id": "api_feature_list_not_config_driven",
+      "category": "Configuration",
+      "found": true,
+      "evidence": "Checked api/app.py for deployment_config"
+    },
+    {
+      "id": "unpinned_dependencies",
+      "category": "Reproducibility",
+      "found": false,
+      "evidence": "26/26 dependencies pinned across both files"
+    }
+  ],
+  "scorecard": [
+    {
+      "id": "unpinned_dependencies",
+      "category": "Reproducibility",
+      "impact": 3,
+      "urgency": 3,
+      "effort": 1,
+      "priority_score": 9.0
+    },
+    {
+      "id": "model_not_versioned",
+      "category": "Reproducibility",
+      "impact": 5,
+      "urgency": 4,
+      "effort": 3,
+      "priority_score": 6.666666666666667
+    },
+    {
+      "id": "no_tests_directory",
+      "category": "Testing",
+      "impact": 4,
+      "urgency": 3,
+      "effort": 3,
+      "priority_score": 4.0
+    },
+    {
+      "id": "no_dockerignore",
+      "category": "Packaging",
+      "impact": 2,
+      "urgency": 2,
+      "effort": 1,
+      "priority_score": 4.0
+    },
+    {
+      "id": "no_ci_pipeline",
+      "category": "Automation",
+      "impact": 4,
+      "urgency": 3,
+      "effort": 4,
+      "priority_score": 3.0
+    },
+    {
+      "id": "api_feature_list_not_config_driven",
+      "category": "Configuration",
+      "impact": 3,
+      "urgency": 2,
+      "effort": 2,
+      "priority_score": 3.0
+    }
+  ],
+  "remediation_roadmap": {
+    "no_tests_directory": "Week 9 Section 8 adds pytest coverage for the pipeline and contract",
+    "no_ci_pipeline": "Week 9 Section 9 runs Section 8 tests on pushes and pull requests",
+    "no_dockerignore": "Fixed in Week 9",
+    "unpinned_dependencies": "Fixed in Week 9",
+    "model_not_versioned": "Section 7 registers models in MLflow. Next, package the approved version by digest",
+    "api_feature_list_not_config_driven": "Before rollout, share a versioned feature schema and validate the API against it in CI"
+  },
+  "dockerignore_path": "api/.dockerignore"
+}
