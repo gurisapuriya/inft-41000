@@ -1,0 +1,14 @@
+{
+  "test_environment": "local Docker",
+  "auto_scaling_min_size": 1,
+  "auto_scaling_max_size": 3,
+  "auto_scaling_max_concurrency": 10,
+  "spike_test_summary": {
+    "n_total": 25,
+    "n_success": 25,
+    "success_rate": 1.0,
+    "avg_latency_s": 0.059437085122335705,
+    "p95_latency_s": 0.09692382540088147
+  },
+  "teardown_confirmed": false
+}

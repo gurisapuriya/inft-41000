@@ -1,0 +1,162 @@
+{
+  "common_holdout": {
+    "v1": {
+      "accuracy": 0.9985768833745904,
+      "test_auc": 0.996739990007043,
+      "test_recall": 0.8987975951903807,
+      "test_precision": 0.9562899786780383
+    },
+    "v2": {
+      "accuracy": 0.9988174101281807,
+      "test_auc": 0.9952647923627339,
+      "test_recall": 0.9258517034068137,
+      "test_precision": 0.9545454545454546
+    }
+  },
+  "capacity_basis": "Illustrative 50 ms latency and proposed limits, not a cloud observation",
+  "incident_window": {
+    "reference_transactions": 200000,
+    "incident_transactions": 800000,
+    "volume_multiplier_observed": 4.0
+  },
+  "drift_confirmation": {
+    "feature_drift": [
+      {
+        "feature": "amount",
+        "ks_stat": 0.00417500000000004,
+        "p_value": 0.007540626389442328,
+        "drifted": true
+      },
+      {
+        "feature": "oldbalanceOrg",
+        "ks_stat": 0.003690000000000082,
+        "p_value": 0.025566457277692134,
+        "drifted": true
+      },
+      {
+        "feature": "newbalanceOrig",
+        "ks_stat": 0.0029312499999999964,
+        "p_value": 0.1276349490410742,
+        "drifted": false
+      },
+      {
+        "feature": "oldbalanceDest",
+        "ks_stat": 0.0021844362731310296,
+        "p_value": 0.4299575418744077,
+        "drifted": false
+      },
+      {
+        "feature": "newbalanceDest",
+        "ks_stat": 0.0035924586416157256,
+        "p_value": 0.03223049936318434,
+        "drifted": true
+      }
+    ],
+    "fraud_rate_change": {
+      "reference": 0.00607,
+      "current": 0.009665,
+      "relative_change": 0.5922570016474464
+    },
+    "fraud_rate_p_value": 1.4404661022491202e-52
+  },
+  "capacity_assessment": {
+    "incident_requests_per_day": 400000.0,
+    "required_instances": 1,
+    "configured_max_size": 3,
+    "sufficient_headroom": true
+  },
+  "fairness_investigation": {
+    "reference": {
+      "by_group": {
+        "high_value": {
+          "n": 43674,
+          "fraud_rate": 0.014264779960617301,
+          "selection_rate": 0.013898429271420067,
+          "true_positive_rate": 0.9630818619582665,
+          "false_positive_rate": 0.00016259784906273955,
+          "false_positives": 7
+        },
+        "standard": {
+          "n": 155921,
+          "fraud_rate": 0.0037519000006413505,
+          "selection_rate": 0.0037198324792683474,
+          "true_positive_rate": 0.976068376068376,
+          "false_positive_rate": 5.7938919503527837e-05,
+          "false_positives": 9
+        }
+      },
+      "dpd": 0.01017859679215172,
+      "eod": 0.012986514110109537
+    },
+    "incident_v1_model": {
+      "by_group": {
+        "high_value": {
+          "n": 174590,
+          "fraud_rate": 0.023936078813219543,
+          "selection_rate": 0.02262443438914027,
+          "true_positive_rate": 0.9011725293132329,
+          "false_positive_rate": 0.001079742504885248,
+          "false_positives": 184
+        },
+        "standard": {
+          "n": 623857,
+          "fraud_rate": 0.0056615538496802955,
+          "selection_rate": 0.00528967375536381,
+          "true_positive_rate": 0.8932616081540203,
+          "false_positive_rate": 0.0002337484383186233,
+          "false_positives": 145
+        }
+      },
+      "dpd": 0.01733476063377646,
+      "eod": 0.007910921159212547
+    },
+    "incident_v2_retrained_model": {
+      "by_group": {
+        "high_value": {
+          "n": 174590,
+          "fraud_rate": 0.023936078813219543,
+          "selection_rate": 0.023403402256715736,
+          "true_positive_rate": 0.9279731993299832,
+          "false_positive_rate": 0.0012205784837833239,
+          "false_positives": 208
+        },
+        "standard": {
+          "n": 623857,
+          "fraud_rate": 0.0056615538496802955,
+          "selection_rate": 0.005465996213875936,
+          "true_positive_rate": 0.9161947904869762,
+          "false_positive_rate": 0.00028049812598234794,
+          "false_positives": 174
+        }
+      },
+      "dpd": 0.0179374060428398,
+      "eod": 0.011778408843007071
+    }
+  },
+  "v2_training_metrics": {
+    "accuracy": 0.9988226157969889,
+    "test_auc": 0.9944797009215418,
+    "test_recall": 0.9184210526315789,
+    "test_precision": 0.9561643835616438
+  },
+  "incident_report": {
+    "trigger": "Simulated drift alert, volume spike and complaint about frequent flags.",
+    "triage_summary": {
+      "drift": "Fraud rate changed by +59.2%, chi-square p=1.44e-52.",
+      "traffic_spike": "4.0x demand requires 1 instance at mean load under the proposed settings.",
+      "fairness_complaint": "Selection gap changed from 1.018% to 1.733%. Individual cases need review."
+    },
+    "root_cause": "The simulation increased fraud frequency and amounts in the second half. Overall prevalence rose from 0.607% to 0.967%. Tier-specific fraud rates differ, so the 1.733% selection gap includes both true and false alerts.",
+    "resolution_actions_taken": [
+      "Checked capacity at 4.63 requests/s against the proposed 3 instance limit.",
+      "Trained a candidate on drifted data. Its test recall was 91.842% and precision 95.616%.",
+      "Compared both on incident data. Selection gap 1.733% to 1.794%, equalized odds gap 0.791% to 1.178%.",
+      "Held the candidate for review. No production promotion or capacity change."
+    ],
+    "open_follow_ups": [
+      "Support should review the disputed decisions individually, explain the outcome and offer an appeal.",
+      "Risk should review false-positive rates by actual payment volume on independent labeled windows and test reweighting against recall targets.",
+      "Engineering should validate peak load and failover on an eligible cloud deployment before launch."
+    ]
+  }
+}

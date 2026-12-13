@@ -1,0 +1,70 @@
+{
+  "model_registry": {
+    "model_name": "fraudguard-baseline",
+    "target_stage": "Staging",
+    "training_metrics": {
+      "accuracy": 0.9987,
+      "test_auc": 0.9892,
+      "test_recall": 0.8471,
+      "test_precision": 0.9276
+    },
+    "register_script_path": "register_model.py"
+  },
+  "test_file_path": "tests/test_pipeline.py",
+  "ci_workflow_path": ".github/workflows/ci.yml",
+  "drift_report": {
+    "raw_feature_drift": [
+      {
+        "feature": "amount",
+        "ks_stat": 0.00462499999999999,
+        "p_value": 0.3580650979857881,
+        "drifted": false
+      },
+      {
+        "feature": "oldbalanceOrg",
+        "ks_stat": 0.006604999999999972,
+        "p_value": 0.06072616428063671,
+        "drifted": false
+      },
+      {
+        "feature": "newbalanceOrig",
+        "ks_stat": 0.004214999999999969,
+        "p_value": 0.4747371808110994,
+        "drifted": false
+      },
+      {
+        "feature": "oldbalanceDest",
+        "ks_stat": 0.0032991802929046576,
+        "p_value": 0.7757646115074989,
+        "drifted": false
+      },
+      {
+        "feature": "newbalanceDest",
+        "ks_stat": 0.004865642732000464,
+        "p_value": 0.29942628398713467,
+        "drifted": false
+      }
+    ],
+    "reference_fraud_rate": 0.00607,
+    "current_fraud_rate": 0.00868,
+    "fraud_only_amount_ks_stat": 0.1329,
+    "fraud_only_amount_p_value": 2.1564417575527398e-05
+  },
+  "incident_response_runbook": {
+    "trigger": "Exercise 9.8's drift check (or a CloudWatch metric filter alarm on fraud_probability, or a spike in Week 8-style latency/error rate) fires against the deployed model.",
+    "immediate_action": "On-call engineer acknowledges the alert within the team's agreed response window and confirms it's not a false alarm: rerun Exercise 9.8's detect_feature_drift against the last 24h of production data before assuming the model itself is the problem.",
+    "investigation_steps": [
+      "Compare latency, errors and throughput with the Week 8 ramp. Inspect request IDs around the first spike.",
+      "Validate input types, missingness and feature order against deployment_config.json and the Week 4 pipeline.",
+      "Compare confirmed fraud rates and fraud-only amount KS results on matched windows.",
+      "Compare MLflow versions and recompute Week 7 false-positive and recall gaps on recent labels."
+    ],
+    "rollback_procedure": [
+      "Freeze rollout and identify the last approved production version and matching image by run ID.",
+      "Verify its schema and smoke tests, then use MlflowClient.transition_model_version_stage with the approved version, stage='Production' and archive_existing_versions=True.",
+      "Redeploy the matching immutable image to a canary. A registry change alone cannot replace the bundled joblib.",
+      "Verify health, authentication, predictions, latency and group metrics before restoring traffic. Escalate if checks fail."
+    ],
+    "postmortem_requirements": "A written summary of the trigger, timeline, root cause, and what monitoring or process change (if any) would have caught this sooner -- filed regardless of whether the fix was a rollback or a retrain."
+  }
+}

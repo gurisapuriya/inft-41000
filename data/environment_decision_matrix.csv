@@ -1,0 +1,4 @@
+environment,tco_3yr,Cost,Control,Performance,Security,Scalability,Compliance,Time-to-Deploy,weighted_total
+Cloud,88626.0,5.0,3,4,4,5,3,5,4.2
+Hybrid,220541.0,2.2571137471799725,4,3,3,4,4,2,3.164278436794993
+On-Prem,281000.0,1.0,5,4,3,2,5,1,2.9
