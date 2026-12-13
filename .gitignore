@@ -21,3 +21,5 @@ data/pipeline_config.json
 data/fraudguard_features.csv
 .ipython/
 .cache/
+
+data/ecs_session.local.*

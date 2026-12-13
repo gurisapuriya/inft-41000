@@ -1,28 +1,37 @@
 {
-  "test_environment": "local Docker",
+  "test_environment": "Amazon ECS Express Mode",
   "ramp_results": [
     {
       "user_count": 2,
-      "duration_s": 5.005937584035564,
-      "n_requests": 1172,
-      "n_success": 1172,
-      "rps": 234.12197621832627
+      "duration_s": 5.14494874997763,
+      "n_requests": 68,
+      "n_success": 68,
+      "rps": 13.216846912283755
     },
     {
       "user_count": 5,
-      "duration_s": 5.017845666967332,
-      "n_requests": 1130,
-      "n_success": 1130,
-      "rps": 225.19624456344536
+      "duration_s": 5.369248417031486,
+      "n_requests": 70,
+      "n_success": 70,
+      "rps": 13.03720643246027
     },
     {
       "user_count": 10,
-      "duration_s": 5.035061999980826,
-      "n_requests": 1120,
-      "n_success": 1120,
-      "rps": 222.44016061853162
+      "duration_s": 5.016299041977618,
+      "n_requests": 50,
+      "n_success": 50,
+      "rps": 9.967507834279369
     }
   ],
+  "locust": {
+    "Request Count": 1026.0,
+    "Failure Count": 1.0,
+    "Requests/s": 17.175761088007526,
+    "Median Response Time": 1500.0,
+    "95%": 2200.0,
+    "99%": 2400.0
+  },
+  "cost_basis": "Classroom App Runner rates using observed ECS burst latency",
   "locustfile_path": "loadtest/locustfile.py",
   "ramp_test_stages": [
     [
@@ -41,24 +50,24 @@
   "cost_projections": {
     "10000": {
       "monthly_requests": 300000,
-      "total_active_compute_seconds": 17831.13,
-      "vcpu_cost_usd": 0.18,
-      "memory_cost_usd": 0.04,
-      "total_monthly_cost_usd": 0.22
+      "total_active_compute_seconds": 270340.99,
+      "vcpu_cost_usd": 2.77,
+      "memory_cost_usd": 0.61,
+      "total_monthly_cost_usd": 3.38
     },
     "100000": {
       "monthly_requests": 3000000,
-      "total_active_compute_seconds": 178311.26,
-      "vcpu_cost_usd": 1.83,
-      "memory_cost_usd": 0.4,
-      "total_monthly_cost_usd": 2.23
+      "total_active_compute_seconds": 2703409.9,
+      "vcpu_cost_usd": 27.71,
+      "memory_cost_usd": 6.08,
+      "total_monthly_cost_usd": 33.79
     },
     "1000000": {
       "monthly_requests": 30000000,
-      "total_active_compute_seconds": 1783112.55,
-      "vcpu_cost_usd": 18.28,
-      "memory_cost_usd": 4.01,
-      "total_monthly_cost_usd": 22.29
+      "total_active_compute_seconds": 27034099.0,
+      "vcpu_cost_usd": 277.1,
+      "memory_cost_usd": 60.83,
+      "total_monthly_cost_usd": 337.93
     }
   }
 }

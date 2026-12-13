@@ -1,0 +1,207 @@
+{
+  "started": "2026-12-13T07:36:49+00:00",
+  "region": "us-east-2",
+  "target": "Amazon ECS Express Mode",
+  "teardown_confirmed": true,
+  "ecr_digest": "sha256:f89ce561ae13b449aac70c8ec56c46c3ee9e9b56230877c17d5735d50bad8d41",
+  "image_bytes": 152900715,
+  "metric_filter": "{ $.fraud_probability > 0.9 }",
+  "secret_source": "Secrets Manager via ECS task execution role",
+  "connection": "Resolved the ECS name through its AWS-provided load balancer DNS name for this process. The original HTTPS hostname and certificate verification were retained.",
+  "scaling": {
+    "minTaskCount": 1,
+    "maxTaskCount": 3,
+    "autoScalingMetric": "AVERAGE_CPU",
+    "autoScalingTargetValue": 50
+  },
+  "cpu_units": "256",
+  "memory_mib": "512",
+  "architecture": "ARM64",
+  "health_status": 200,
+  "healthy_at": "2026-12-13T07:44:38+00:00",
+  "auth_tests": {
+    "missing_key": 401,
+    "invalid_key": 401,
+    "valid_key": 200
+  },
+  "prediction": {
+    "isFraud": true,
+    "fraud_probability": 0.91
+  },
+  "burst": {
+    "n_total": 25,
+    "n_success": 25,
+    "success_rate": 1.0,
+    "avg_latency_s": 0.9011366332299076,
+    "p95_latency_s": 1.2298524255747907
+  },
+  "task_samples": [
+    {
+      "time": "2026-12-13T07:44:39+00:00",
+      "desiredCount": 1,
+      "runningCount": 1,
+      "pendingCount": 0
+    },
+    {
+      "time": "2026-12-13T07:44:41+00:00",
+      "desiredCount": 1,
+      "runningCount": 1,
+      "pendingCount": 0
+    },
+    {
+      "time": "2026-12-13T07:44:57+00:00",
+      "desiredCount": 1,
+      "runningCount": 1,
+      "pendingCount": 0
+    },
+    {
+      "time": "2026-12-13T07:44:57+00:00",
+      "desiredCount": 1,
+      "runningCount": 1,
+      "pendingCount": 0
+    },
+    {
+      "time": "2026-12-13T07:45:07+00:00",
+      "desiredCount": 1,
+      "runningCount": 1,
+      "pendingCount": 0
+    },
+    {
+      "time": "2026-12-13T07:45:18+00:00",
+      "desiredCount": 1,
+      "runningCount": 1,
+      "pendingCount": 0
+    },
+    {
+      "time": "2026-12-13T07:45:28+00:00",
+      "desiredCount": 1,
+      "runningCount": 1,
+      "pendingCount": 0
+    },
+    {
+      "time": "2026-12-13T07:45:38+00:00",
+      "desiredCount": 1,
+      "runningCount": 1,
+      "pendingCount": 0
+    },
+    {
+      "time": "2026-12-13T07:45:48+00:00",
+      "desiredCount": 1,
+      "runningCount": 1,
+      "pendingCount": 0
+    },
+    {
+      "time": "2026-12-13T07:46:11+00:00",
+      "desiredCount": 1,
+      "runningCount": 1,
+      "pendingCount": 0
+    },
+    {
+      "time": "2026-12-13T07:46:51+00:00",
+      "desiredCount": 1,
+      "runningCount": 1,
+      "pendingCount": 0
+    }
+  ],
+  "ramp": [
+    {
+      "user_count": 2,
+      "duration_s": 5.14494874997763,
+      "n_requests": 68,
+      "n_success": 68,
+      "rps": 13.216846912283755
+    },
+    {
+      "user_count": 5,
+      "duration_s": 5.369248417031486,
+      "n_requests": 70,
+      "n_success": 70,
+      "rps": 13.03720643246027
+    },
+    {
+      "user_count": 10,
+      "duration_s": 5.016299041977618,
+      "n_requests": 50,
+      "n_success": 50,
+      "rps": 9.967507834279369
+    }
+  ],
+  "locust": {
+    "Request Count": 1026.0,
+    "Failure Count": 1.0,
+    "Requests/s": 17.175761088007526,
+    "Median Response Time": 1500.0,
+    "95%": 2200.0,
+    "99%": 2400.0
+  },
+  "load_ended": "2026-12-13T07:45:58+00:00",
+  "cloudwatch_metrics": [
+    {
+      "metric": "CPUUtilization",
+      "peak_minute_average": 88.02236684163411
+    },
+    {
+      "metric": "MemoryUtilization",
+      "peak_minute_average": 26.139322916666668
+    },
+    {
+      "metric": "HighConfidence",
+      "sum": 1269.0
+    }
+  ],
+  "metric_filter_verified": true,
+  "matched_log_sample": [
+    {
+      "timestamp": "2026-12-13T07:44:39.239615+00:00",
+      "level": "INFO",
+      "message": "prediction served",
+      "request_id": "ba792e64a2c646b99b9e155120ffb113",
+      "fraud_probability": 0.91,
+      "latency_ms": 152.84
+    }
+  ],
+  "observed_at": "2026-12-13T07:46:51+00:00",
+  "alb_minute_metrics": {
+    "RequestCount": {
+      "2026-12-13T07:42:00+00:00": 0.0,
+      "2026-12-13T07:43:00+00:00": 1.0,
+      "2026-12-13T07:44:00+00:00": 233.0,
+      "2026-12-13T07:45:00+00:00": 1041.0
+    },
+    "HTTPCode_Target_2XX_Count": {
+      "2026-12-13T07:43:00+00:00": 1.0,
+      "2026-12-13T07:44:00+00:00": 230.0,
+      "2026-12-13T07:45:00+00:00": 1011.0
+    },
+    "HTTPCode_Target_4XX_Count": {
+      "2026-12-13T07:44:00+00:00": 3.0
+    },
+    "HTTPCode_Target_5XX_Count": {},
+    "HTTPCode_ELB_5XX_Count": {
+      "2026-12-13T07:42:00+00:00": 3.0,
+      "2026-12-13T07:45:00+00:00": 1.0
+    },
+    "HTTPCode_ELB_4XX_Count": {
+      "2026-12-13T07:45:00+00:00": 29.0
+    },
+    "TargetResponseTime": {
+      "2026-12-13T07:43:00+00:00": 0.001813,
+      "2026-12-13T07:44:00+00:00": 0.1531706008583691,
+      "2026-12-13T07:45:00+00:00": 1.4222578952569171
+    }
+  },
+  "scaling_activity": [],
+  "alb_observed_at": "2026-12-13T07:46:50+00:00",
+  "service_removed": true,
+  "infrastructure_removed_at": "2026-12-13T08:03:45+00:00",
+  "cleanup_verified_at": "2026-12-13T08:09:46+00:00",
+  "cleanup_checks": [
+    "service and tasks",
+    "attached load balancer and target group",
+    "cluster",
+    "ECR",
+    "secret",
+    "log group",
+    "two lab roles"
+  ]
+}

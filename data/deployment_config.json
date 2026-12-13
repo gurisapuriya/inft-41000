@@ -8,9 +8,11 @@
     "oldbalanceDest",
     "newbalanceDest"
   ],
-  "cloud_tested": false,
-  "deployment_target": "AWS App Runner",
+  "cloud_tested": true,
+  "deployment_target": "Amazon ECS Express Mode",
+  "region": "us-east-2",
+  "cloud_evidence": "data/ecs_evidence.json",
   "compose_file": "api/docker-compose.yml",
   "k8s_manifest_file": "api/k8s-deployment.yaml",
-  "teardown_confirmed": false
+  "teardown_confirmed": true
 }
